@@ -341,7 +341,17 @@ function wireForms() {
       try {
         await joinCode(document.getElementById("join-code").value);
       } catch (error) {
-        toast(errorMessage(error), true);
+        const code = error?.code || "";
+        console.error("Assignment code join failed", {
+          code: code || "unknown",
+          message: errorMessage(error),
+        });
+        toast(
+          code
+            ? `${errorMessage(error)} (${code})`
+            : errorMessage(error),
+          true,
+        );
       } finally {
         btn.disabled = false;
       }
